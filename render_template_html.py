@@ -1,6 +1,6 @@
-from flask import Flask,render_template
+from flask import Flask, render_template, request
 
-app=Flask(__name__)
+app = Flask(__name__)
 
 @app.route("/")
 def welcome():
@@ -8,12 +8,19 @@ def welcome():
 
 @app.route("/index")
 def index():
-    return render_template('index.html')
+    return render_template("index.html")
 
 @app.route("/about")
 def about():
-    return render_template('about.html')
+    return render_template("about.html")
 
+@app.route("/form", methods=["GET", "POST"])
+def form():
+    if request.method == "POST":
+        name = request.form.get("name")
+        return f"<h2>Hello, {name}!</h2>"
 
-if __name__=="__main__":
+    return render_template("form.html")
+
+if __name__ == "__main__":
     app.run(debug=True)
