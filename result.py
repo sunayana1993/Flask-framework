@@ -31,7 +31,7 @@ def success(score):
    else:
       res="FAIL"
    
-   return render_template('result.html',result=res)
+   return render_template('result.html',results=res)
 
 
 
