@@ -22,7 +22,7 @@ def form():
       
    return render_template("form.html")
 
-   
+#variable rule 
 @app.route("/success/<int:score>")
 def success(score):
    return "The marks you got is:" + str(score)
