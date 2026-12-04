@@ -25,6 +25,11 @@ def form():
 #variable rule 
 @app.route("/success/<int:score>")
 def success(score):
+   res=""
+   if score>50:
+      return 'PASS'
+   else:
+      return 'FAIL'
    return "The marks you got is:" + str(score)
 
 

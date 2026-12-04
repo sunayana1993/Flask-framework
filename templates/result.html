@@ -1,3 +1,9 @@
 <h1>
     Based on the marks you have {{results}}
+
+    {% if results>=50 %}
+    <h1>you have passed</h1>
+    {% else %}
+    <h1>you have failed</h1>
+    {% endif %}
 </h1>
